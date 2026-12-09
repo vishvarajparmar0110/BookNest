@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">BookNest</a>
+    <p class="tagline">
+    <span>Every book has a story.</span>
+    <br>
+    <span>Every reader has a collection.</span> 📚
+    </p>
+    <nav>
+      <% if (user) { %>
+        <a href="/">All books</a>
+        <a href="/books/new" class="btn btn-primary">+ Add book</a>
+        <span class="muted user-email"><%= user.email %></span>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="btn">Log out</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/register" class="btn btn-primary">Sign up</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="container">

@@ -1,0 +1,26 @@
+<%- include("partials/header") %>
+
+<div class="auth-card">
+  <h1>Create an account</h1>
+
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/register" method="POST" class="book-form">
+    <label>Email
+      <input type="email" name="email" value="<%= email %>" required autofocus autocomplete="email">
+    </label>
+    <label>Password (at least 8 characters)
+      <input type="password" name="password" required minlength="8" autocomplete="new-password">
+    </label>
+    <label>Confirm password
+      <input type="password" name="confirm_password" required minlength="8" autocomplete="new-password">
+    </label>
+    <button type="submit" class="btn btn-primary">Sign up</button>
+  </form>
+
+  <p class="muted">Already have an account? <a href="/login" class="link">Log in</a></p>
+</div>
+
+<%- include("partials/footer") %>

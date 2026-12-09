@@ -1,0 +1,200 @@
+/* ---------- Base ---------- */
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --text: #2a2623;
+  --muted: #7a726a;
+  --line: #e7e1d8;
+  --accent: #b4491f;
+  --accent-dark: #8f3a19;
+  --danger: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2 { font-family: "Lora", Georgia, serif; line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0.5rem 0; }
+h2 { font-size: 1.25rem; margin: 0; }
+a { color: inherit; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.link { color: var(--accent); text-decoration: none; font-weight: 500; }
+.link:hover { text-decoration: underline; }
+
+.container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+/* ---------- Header / footer ---------- */
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line);
+  
+}
+.brand { font-family:cursive; font-weight: 700; font-size: 2.0rem; text-decoration: none; }
+.site-header nav { display: flex; gap: 1rem; align-items: center; }
+.site-header nav a { text-decoration: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; padding: 0.5rem 1rem; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-danger { color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: var(--danger); color: #fff; }
+
+/* ---------- Home page ---------- */
+.page-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+}
+.page-head p { margin: 0; }
+.sort { display: flex; gap: 0.5rem; align-items: center; }
+.sort a {
+  text-decoration: none; padding: 0.25rem 0.75rem; border-radius: 999px;
+  border: 1px solid var(--line); font-size: 0.9rem; background: var(--surface);
+}
+.sort a.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+.book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.book-card {
+  display: flex; gap: 1.25rem; padding: 1.25rem; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px;
+}
+.cover-wrap { flex-shrink: 0; width: 110px; }
+.cover-wrap img, .detail-cover img {
+  display: block; width: 100%; height: auto; border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.cover-fallback {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  aspect-ratio: 2 / 3; padding: 0.75rem; border-radius: 4px;
+  background: linear-gradient(135deg, #e9dfd0, #d8c9b3);
+  font-family: "Lora", serif; font-size: 0.9rem; color: #5a4a36;
+}
+.book-info h2 a { text-decoration: none; }
+.book-info h2 a:hover { color: var(--accent); }
+.author { margin: 0.15rem 0 0.5rem; color: var(--muted); }
+.meta { display: flex; gap: 0.75rem; align-items: center; margin: 0 0 0.5rem; flex-wrap: wrap; }
+.rating {
+  background: #fdeee6; color: var(--accent-dark); font-weight: 600;
+  padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.9rem;
+}
+.summary { margin: 0.25rem 0 0.75rem; }
+
+.empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+
+/* ---------- Book detail ---------- */
+.book-detail { display: flex; gap: 2rem; margin-top: 1.5rem; }
+.detail-cover { flex-shrink: 0; width: 200px; }
+.detail-body { flex: 1; min-width: 0; }
+.detail-body h2 { margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.notes {
+  white-space: pre-wrap; /* keeps your line breaks and bullet lists */
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 1rem 1.25rem;
+}
+.actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; align-items: center; }
+.actions form { margin: 0; }
+
+/* ---------- Form ---------- */
+.book-form { display: grid; gap: 1rem; margin-top: 1rem; }
+.book-form label { display: grid; gap: 0.35rem; font-weight: 500; }
+.book-form input, .book-form textarea {
+  padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; background: var(--surface);
+}
+.book-form input:focus, .book-form textarea:focus {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.alert { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.alert-error { background: #fdecea; color: var(--danger); border: 1px solid #f5c6c2; }
+
+/* ---------- Auth (login / register) ---------- */
+.auth-card {
+  max-width: 400px; margin: 2rem auto; padding: 1.5rem 1.75rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.auth-card h1 { margin-top: 0; }
+.auth-card .btn-primary { width: 100%; }
+.inline-form { margin: 0; }
+.user-email { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .book-card { gap: 1rem; padding: 1rem; }
+  .cover-wrap { width: 80px; }
+  .book-detail { flex-direction: column; }
+  .detail-cover { width: 150px; }
+  .row { grid-template-columns: 1fr; }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: #888;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: #fff;
+  color: #3c4043;
+  font-weight: 500;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-google:hover {
+  background: #f8f9fa;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* taglline */
+.tagline {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 500;
+    color: #777;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.tagline span:first-child {
+    color: #333;
+}
+
+.tagline span:last-child {
+    color: #9b7653;
+}

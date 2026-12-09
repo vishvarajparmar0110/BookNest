@@ -1,0 +1,23 @@
+{
+  "name": "book-notes",
+  "version": "1.1.0",
+  "description": "Capstone project: a personal book notes site with user accounts, built with Express, EJS, PostgreSQL and the Open Library Covers API.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "bcryptjs": "^2.4.3",
+    "connect-pg-simple": "^9.0.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "passport": "^0.7.0",
+    "passport-google-oauth2": "^0.2.0",
+    "express-session": "^1.18.0",
+    "pg": "^8.12.0"
+  }
+}

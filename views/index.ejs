@@ -1,0 +1,55 @@
+<%- include("partials/header") %>
+
+<section class="page-head">
+  <div>
+    <h1>Books I've read</h1>
+    <p class="muted"><%= books.length %> book<%= books.length === 1 ? "" : "s" %> with notes, ratings and dates.</p>
+  </div>
+
+  <!-- Sort controls: each link just reloads the page with ?sort=... -->
+  <div class="sort">
+    <span class="muted">Sort by</span>
+    <a href="/?sort=recency" class="<%= sort === 'recency' ? 'active' : '' %>">Recency</a>
+    <a href="/?sort=rating"  class="<%= sort === 'rating'  ? 'active' : '' %>">Rating</a>
+    <a href="/?sort=title"   class="<%= sort === 'title'   ? 'active' : '' %>">Title</a>
+  </div>
+</section>
+
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<% if (!error && books.length === 0) { %>
+  <div class="empty">
+    <p>No books yet.</p>
+    <a href="/books/new" class="btn btn-primary">Add your first book</a>
+  </div>
+<% } %>
+
+<ul class="book-list">
+  <% books.forEach(function(book) { %>
+    <li class="book-card">
+      <a href="/books/<%= book.id %>" class="cover-wrap">
+        <% if (book.cover_url) { %>
+          <img src="<%= book.cover_url %>" alt="Cover of <%= book.title %>" loading="lazy">
+        <% } else { %>
+          <div class="cover-fallback"><span><%= book.title %></span></div>
+        <% } %>
+      </a>
+      <div class="book-info">
+        <h2><a href="/books/<%= book.id %>"><%= book.title %></a></h2>
+        <p class="author">by <%= book.author %></p>
+        <p class="meta">
+          <span class="rating" title="Rating"><%= book.rating %>/10</span>
+          <span class="muted">Read <%= book.date_read %></span>
+        </p>
+        <% if (book.summary) { %>
+          <p class="summary"><%= book.summary %></p>
+        <% } %>
+        <p><a href="/books/<%= book.id %>" class="link">Read my notes &rarr;</a></p>
+      </div>
+    </li>
+  <% }); %>
+</ul>
+
+<%- include("partials/footer") %>

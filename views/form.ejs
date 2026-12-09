@@ -1,0 +1,46 @@
+<%- include("partials/header") %>
+
+<a href="/" class="link">&larr; All books</a>
+<h1><%= heading %></h1>
+
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<form action="<%= action %>" method="POST" class="book-form">
+  <label>Title *
+    <input type="text" name="title" value="<%= book.title || '' %>" required maxlength="255">
+  </label>
+
+  <label>Author *
+    <input type="text" name="author" value="<%= book.author || '' %>" required maxlength="255">
+  </label>
+
+  <label>ISBN (used to fetch the cover)
+    <input type="text" name="isbn" value="<%= book.isbn || '' %>" placeholder="e.g. 9780735211292" maxlength="17">
+  </label>
+
+  <div class="row">
+    <label>Rating (1-10) *
+      <input type="number" name="rating" min="1" max="10" value="<%= book.rating || '' %>" required>
+    </label>
+    <label>Date finished *
+      <input type="date" name="date_read" value="<%= book.date_read || '' %>" required>
+    </label>
+  </div>
+
+  <label>Short summary (shown on the list page)
+    <textarea name="summary" rows="2"><%= book.summary || '' %></textarea>
+  </label>
+
+  <label>My notes
+    <textarea name="notes" rows="10" placeholder="The most important ideas, quotes, and what you want to remember..."><%= book.notes || '' %></textarea>
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/" class="btn">Cancel</a>
+  </div>
+</form>
+
+<%- include("partials/footer") %>

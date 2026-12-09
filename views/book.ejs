@@ -1,0 +1,44 @@
+<%- include("partials/header") %>
+
+<a href="/" class="link">&larr; All books</a>
+
+<article class="book-detail">
+  <div class="detail-cover">
+    <% if (book.cover_url) { %>
+      <img src="<%= book.cover_url %>" alt="Cover of <%= book.title %>">
+    <% } else { %>
+      <div class="cover-fallback"><span><%= book.title %></span></div>
+    <% } %>
+  </div>
+
+  <div class="detail-body">
+    <h1><%= book.title %></h1>
+    <p class="author">by <%= book.author %></p>
+    <p class="meta">
+      <span class="rating"><%= book.rating %>/10</span>
+      <span class="muted">Read <%= book.date_read %></span>
+      <% if (book.isbn) { %><span class="muted">ISBN <%= book.isbn %></span><% } %>
+    </p>
+
+    <% if (book.summary) { %>
+      <p class="summary"><%= book.summary %></p>
+    <% } %>
+
+    <h2>My notes</h2>
+    <% if (book.notes) { %>
+      <!-- white-space: pre-wrap in CSS keeps your line breaks and bullet lines -->
+      <div class="notes"><%= book.notes %></div>
+    <% } else { %>
+      <p class="muted">No notes yet. Edit this book to add some.</p>
+    <% } %>
+
+    <div class="actions">
+      <a href="/books/<%= book.id %>/edit" class="btn">Edit</a>
+      <form action="/books/<%= book.id %>/delete" method="POST" data-confirm="Delete this book and its notes? This cannot be undone.">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+  </div>
+</article>
+
+<%- include("partials/footer") %>
