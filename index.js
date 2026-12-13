@@ -174,7 +174,7 @@ passport.use(
       // in the Google Cloud Console.
       callbackURL:
         process.env.GOOGLE_CALLBACK_URL ||
-        "http://localhost:3000/auth/google/secrets",
+        "http://localhost:3000/auth/google/callback",
       userProfileURL: "https://www.googleapis.com/oauth2/v3/userinfo",
     },
     async (accessToken, refreshToken, profile, cb) => {
@@ -311,7 +311,7 @@ app.get(
 );
 
 // Google: step 2 - Google sends the user back here
-app.get("/auth/google/secrets", (req, res, next) => {
+app.get("/auth/google/callback", (req, res, next) => {
   passport.authenticate("google", { session: false }, (err, user, info) => {
     if (err) {
       console.error("Google auth error:", err);
